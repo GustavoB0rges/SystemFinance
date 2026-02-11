@@ -1,0 +1,70 @@
+﻿<main class="auth-layout">
+  <section class="auth-panel" aria-labelledby="auth-title">
+    <article class="auth-card">
+      <p class="brand">System Finance</p>
+      <h1 id="auth-title">Entrar na plataforma</h1>
+      <p class="subtitle">Use seu e-mail e senha para acessar sua conta.</p>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate>
+        <label for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          autocomplete="email"
+          formControlName="email"
+          placeholder="voce@empresa.com"
+          [attr.aria-invalid]="showEmailErrors() && emailControl.invalid"
+        />
+
+        @if (showEmailErrors() && emailControl.hasError('required')) {
+          <small class="error">Informe o e-mail.</small>
+        }
+        @if (showEmailErrors() && emailControl.hasError('email')) {
+          <small class="error">Digite um e-mail valido.</small>
+        }
+        @if (showEmailErrors() && emailControl.hasError('maxlength')) {
+          <small class="error">O e-mail deve ter no maximo 254 caracteres.</small>
+        }
+
+        <label for="password">Senha</label>
+        <input
+          id="password"
+          type="password"
+          autocomplete="current-password"
+          formControlName="password"
+          placeholder="Sua senha"
+          [attr.aria-invalid]="showPasswordErrors() && passwordControl.invalid"
+        />
+
+        @if (showPasswordErrors() && passwordControl.hasError('required')) {
+          <small class="error">Informe a senha.</small>
+        }
+        @if (showPasswordErrors() && passwordControl.hasError('minlength')) {
+          <small class="error">A senha deve ter pelo menos 8 caracteres.</small>
+        }
+        @if (showPasswordErrors() && passwordControl.hasError('maxlength')) {
+          <small class="error">A senha deve ter no maximo 72 caracteres.</small>
+        }
+        @if (showPasswordErrors() && passwordControl.hasError('pattern')) {
+          <small class="error">A senha deve incluir letra maiuscula, minuscula, numero e simbolo.</small>
+        }
+
+        @if (authError()) {
+          <p class="feedback feedback-error" role="alert">{{ authError() }}</p>
+        }
+
+        @if (successMessage() && isAuthenticated()) {
+          <p class="feedback feedback-success">{{ successMessage() }}</p>
+        }
+
+        <button type="submit" [disabled]="isLoading()">
+          {{ isLoading() ? 'Entrando...' : 'Entrar' }}
+        </button>
+      </form>
+    </article>
+
+    <figure class="auth-visual">
+      <img src="/assets/finance_login.jpg" alt="Ilustracao de acesso ao sistema financeiro" />
+    </figure>
+  </section>
+</main>

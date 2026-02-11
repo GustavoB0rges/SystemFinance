@@ -1,0 +1,11 @@
+﻿<main class="dashboard-layout">
+  <section class="dashboard-card">
+    <p class="eyebrow">System Finance</p>
+    <h1>Login realizado</h1>
+    <p>Rota protegida carregada com sucesso.</p>
+
+    <button type="button" (click)="onLogout()" [disabled]="isLoading()">
+      {{ isLoading() ? 'Saindo...' : 'Sair' }}
+    </button>
+  </section>
+</main>
